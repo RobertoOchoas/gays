@@ -1,4 +1,4 @@
-# Mi aportación al proyecto · Nicolás Melo Sifuentes
+# Mi aportación al proyecto · Nicolás Melo Sifuentes (A01985066)
 
 **Qué hice en el proyecto.** Revisé los requisitos de Canvas y trabajé el análisis de tiros y goles del local. Para mi sección, comparé las dos temporadas y revisé cómo se obtienen los valores de Pearson. También me toca reunir las secciones del equipo y dar formato al PDF final.
 

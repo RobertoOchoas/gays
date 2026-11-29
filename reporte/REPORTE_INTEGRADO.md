@@ -9,7 +9,7 @@
   - Bruno [apellidos], [matrícula]
   - Evan [apellidos], [matrícula]
   - Isa [apellidos], [matrícula]
-  - Nicolás Melo Sifuentes, [matrícula]
+  - Nicolás Melo Sifuentes, A01985066
 - Fecha: 4 de diciembre de 2026
 
 ---
