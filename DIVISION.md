@@ -80,3 +80,18 @@ Cada módulo puede agregar las funciones que quiera dentro de su archivo, pero n
 2. Roberto compila "Desarrollo del programa" con la parte de cada módulo.
 3. Nico junta todo en un solo documento con formato uniforme y exporta el PDF.
 4. Todos revisan el PDF final antes del viernes.
+
+## Análisis por integrante (rúbrica: 2 columnas + 1 cruce por alumno)
+Está en `src/analisis.py` (menú principal → opción 6). Datos: La Liga 2022-23 y 2023-24 (Football-Data.co.uk).
+
+| Persona | Columnas | Pregunta |
+|---|---|---|
+| Roberto | goles_local, goles_visitante | ¿Se meten más goles de local o de visitante? |
+| Bruno | tiros_local + tiros_visitante, goles_totales | ¿Cuántos tiros se necesitan por gol? |
+| Evan | goles_totales, temporada | ¿Qué temporada tuvo más goles por partido? |
+| Isa | resultado, local | ¿Qué equipos ganan más en casa? (top N configurable) |
+| Nico | tiros_local, goles_local | ¿Más tiros significa más goles? (correlación) |
+
+Cada quien: entender su función, correrla con las dos temporadas, tomar captura del resultado y la gráfica, y escribir su interpretación en "Análisis de resultados".
+
+**Puntos extra:** opción 1 = menú 6 → 6 genera `salidas/conclusiones.txt` (9 conclusiones con datos). Opción 2 = las gráficas se guardan en `salidas/graficas/`. Decidir entre todos dónde aplicar los puntos y escribirlo al final de las conclusiones del reporte.

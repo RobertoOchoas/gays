@@ -8,6 +8,7 @@ import datos
 import estadisticas
 import reportes
 import graficas
+import analisis
 from utils import titulo, pausar, pedir_opcion, pedir_texto, imprimir_tabla
 
 CARPETA = os.path.dirname(os.path.abspath(__file__))
@@ -51,8 +52,9 @@ def main():
         print("3 - Gráficas")
         print("4 - Ver información del dataset")
         print("5 - Cargar otro archivo CSV")
+        print("6 - Análisis del equipo (La Liga) y conclusiones .txt")
         print("0 - Salir")
-        opcion = pedir_opcion("Elige una opción: ", 0, 5)
+        opcion = pedir_opcion("Elige una opción: ", 0, 6)
 
         if opcion == 1:
             estadisticas.menu_estadisticas(encabezados, matriz, tipos)
@@ -69,6 +71,8 @@ def main():
             if nuevo is not None:
                 encabezados, matriz, tipos = nuevo
                 print("Archivo cargado.")
+        elif opcion == 6:
+            analisis.menu_analisis()
         else:
             print("¡Hasta luego!")
             break
