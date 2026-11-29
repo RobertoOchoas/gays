@@ -1,44 +1,30 @@
-# LO QUE FALTA, Y CÓMO ENTREGARLO
+# LO QUE FALTA (actualizado 29 nov)
 
-> **Actualización 29 nov:** los análisis de todos ya están escritos (`reporte/<nombre>.md`). A cada quien solo le falta: **apellidos y matrícula, corregir su párrafo "Qué hice" y su conclusión individual**. Cada uno tiene su PDF con instrucciones y un ejemplo en `reporte/pendientes_individuales/`.
+**Ya está hecho:** el programa completo y probado, las 5 secciones de análisis (`reporte/<nombre>.md`, con gráficas en `reporte/img/`) y el cuerpo del reporte (`reporte/BORRADOR.md`).
 
-El programa ya está terminado y el reporte casi completo en `reporte/BORRADOR.md`. **A cada quien solo le falta lo de su fila.** Cuando lo tengas, mándalo (ver abajo) y Roberto lo integra al reporte final.
-
-## Qué manda cada quien
-
-| Persona | Qué tiene que mandar |
+## 1. Cada compañero (fecha: martes 1 dic)
+| Persona | Qué manda a Roberto |
 |---|---|
-| **Todos** | 1) Su **sección de análisis** (siguiendo `reporte/GUIA_ANALISIS.md`): pregunta, tabla de resultados de las 2 temporadas, capturas, interpretación y cómo lo hace el programa. 2) Su **conclusión individual** (con sus palabras, 5-10 renglones: qué aprendió, qué se le complicó, cómo lo resolvió). 3) **Apellidos y matrícula** para la portada. 4) **Qué hizo realmente** en el proyecto, para el desglose. |
-| **Roberto** | Además: nombre del profe, preguntarle sobre el uso de IA, revisar todo el borrador y probar el programa en otra compu. |
-| **Nico** | Además: armar el PDF final con formato (ver `instrucciones/nico.md`). |
+| Bruno | Apellidos y matrícula · su párrafo "Qué hice en el proyecto" corregido (en `reporte/bruno.md`) · su conclusión individual |
+| Evan | Apellidos y matrícula · su párrafo "Qué hice" corregido (`reporte/evan.md`) · su conclusión individual |
+| Isa | Apellidos y matrícula · su párrafo "Qué hice" corregido (`reporte/isa.md`) · su conclusión individual |
+| Nico | Matrícula · captura de consola opcional · después arma el PDF (ver `PARA_NICO.md`) |
 
-## Plantilla para copiar y llenar
-```
-NOMBRE: 
-APELLIDOS Y MATRÍCULA: 
-QUÉ HICE EN EL PROYECTO: 
+Cada uno tiene su PDF con instrucciones, preguntas guía y un ejemplo en `reporte/pendientes_individuales/`.
+La **conclusión individual** son 5 a 10 renglones con tus palabras: qué aprendiste, qué se te complicó y cómo lo resolviste, y qué te dejó el proyecto.
 
-## Análisis de <mi nombre>: <tema>
-**Pregunta:** 
-**Columnas:**  ; cruce: 
-**Resultados:**
-| Temporada | ... | ... |
-|---|---|---|
-| 2022-23 |  |  |
-| 2023-24 |  |  |
-[capturas]
-**Interpretación:** 
-**Cómo lo hace el programa:** 
+## 2. Roberto
+- [ ] Escribir su conclusión individual (al final de `reporte/roberto.md`).
+- [ ] Nombre del profesor para la portada.
+- [ ] Preguntar al profe si se permite usar IA y si hay que declararlo.
+- [ ] Decidir con el equipo dónde aplicar los puntos extra (quiz/actividad más baja o medio término) y escribirlo en la sección 7 de `BORRADOR.md`.
+- [ ] Juntar lo que manden y pasarlo a Claude o a su ChatGPT para integrarlo (ver `INSTRUCCIONES_CHATGPT.md`).
 
-## Mi conclusión individual
-```
+## 3. Integrar y armar (miércoles 2 y jueves 3 dic)
+- [ ] Pegar matrículas, párrafos "Qué hice" y conclusiones en cada `reporte/<nombre>.md` y en la portada.
+- [ ] Nico arma el PDF en este orden: portada → introducción → marco teórico → objetivos → desarrollo → análisis (Roberto, Bruno, Evan, Isa, Nico) → conclusiones individuales → conclusión del equipo con puntos extra → desglose del trabajo.
+- [ ] Todos revisan el PDF.
 
-## Cómo mandarlo (cualquiera de las dos)
-1. **GitHub:** crea `reporte/<tu_nombre>.md` con la plantilla, tus capturas en `reporte/img/`, y súbelo a tu rama (`git checkout -b <tu_nombre>`, `git add .`, `git commit -m "mi análisis"`, `git push origin <tu_nombre>`).
-2. **Mensaje:** manda el texto y las capturas por el grupo a Roberto.
-
-## Fechas
-- **Martes 1 dic:** todos mandan su parte.
-- **Miércoles 2:** Roberto integra todo en el reporte.
-- **Jueves 3:** Nico arma el PDF y todos lo revisan.
-- **Viernes 4, antes de las 11:59 pm:** entrega en Canvas (zip con el programa + PDF aparte).
+## 4. Entregar en Canvas (viernes 4 dic, antes de las 11:59 pm)
+- [ ] ZIP con `src/`, `data/` y `requirements.txt`.
+- [ ] PDF del reporte aparte, **sin comprimir**.
