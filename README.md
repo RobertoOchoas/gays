@@ -18,6 +18,7 @@ Después abre tu IA dentro de la carpeta y dile: *"Lee CLAUDE.md, CONTEXTO.md, D
 | Archivo | Para qué |
 |---|---|
 | `CONTEXTO.md` | Todo el contexto del proyecto: requisitos, pesos, secciones del reporte, lo que falta confirmar |
+| `PENDIENTES.md` | **Lo que le falta a cada quien y cómo mandarlo** |
 | `reporte/GUIA_ANALISIS.md` | **Qué tiene que hacer cada quien en el análisis (con ejemplo)** |
 | `DIVISION.md` | Quién hace qué, contrato entre módulos, fechas, reporte |
 | `instrucciones/<nombre>.md` | Tu tarea detallada y el prompt para tu IA |
