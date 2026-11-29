@@ -1,5 +1,7 @@
 # Mi aportación al proyecto · Nicolás Melo Sifuentes
 
+**Matrícula:** A01985066
+
 **Qué hice en el proyecto.** Revisé los requisitos de Canvas y trabajé el análisis de tiros y goles del local. Para mi sección, comparé las dos temporadas y revisé cómo se obtienen los valores de Pearson. También me toca reunir las secciones del equipo y dar formato al PDF final.
 
 **Voto para los puntos extra.** Mi voto es aplicar ambos bonos al examen de medio término.
@@ -54,3 +56,5 @@ Interpreto estos resultados como una asociación entre tiros y goles.
 En este análisis trabajé con la correlación de Pearson para comparar los tiros y los goles del equipo local. Lo que tuve que aclarar fue cómo interpretar un resultado positivo pero débil. Comparé los coeficientes de las dos temporadas y vi que la relación era débil en ambas, aunque disminuyó en la segunda. Al revisar el cálculo entendí por qué cada número de tiros debe emparejarse con los goles del mismo partido. También entendí que esta medida describe una tendencia general y que el número de tiros por sí solo explica poco de cuántos goles se anotan.
 
 [Guía de análisis del equipo](https://github.com/RobertoOchoas/gays/blob/main/reporte/GUIA_ANALISIS.md)
+
+![Consola de Thonny con ambas temporadas](img/thonny_consola.png)
