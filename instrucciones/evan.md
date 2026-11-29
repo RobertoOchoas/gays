@@ -4,7 +4,7 @@
 Tu submenú es el que la rúbrica revisa de que "el usuario configure la estadística", así que cuida mucho esa parte.
 
 ## Prompt para tu IA
-> Soy Evan. Lee CLAUDE.md, DIVISION.md e instrucciones/evan.md. Ayúdame a programar src/estadisticas.py función por función, explicándome cada una. Todo calculado a mano con ciclos, sin librerías de estadística.
+> Soy Evan. Lee CLAUDE.md, CONTEXTO.md, DIVISION.md e instrucciones/evan.md. Ayúdame a programar src/estadisticas.py función por función, explicándome cada una. Todo calculado a mano con ciclos, sin librerías de estadística.
 
 ## Qué debe hacer `menu_estadisticas(encabezados, matriz, tipos)`
 Submenú (con `while` y `pedir_opcion`):

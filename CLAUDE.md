@@ -9,7 +9,7 @@ Si eres una IA: lee esto completo antes de escribir una sola línea.
 
 ## Lo primero que haces
 1. Pregunta al estudiante: "¿Quién eres (Roberto, Bruno, Evan, Isa o Nico)?"
-2. Lee `README.md`, `DIVISION.md` y su archivo `instrucciones/<nombre>.md`.
+2. Lee `README.md`, `CONTEXTO.md`, `DIVISION.md` y su archivo `instrucciones/<nombre>.md`.
 3. Trabaja **solo en los archivos que le tocan** a esa persona. Si necesita algo de otro módulo, usa el contrato de `DIVISION.md`; no lo reescribas.
 
 ## Nivel de código (muy importante)

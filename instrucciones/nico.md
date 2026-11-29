@@ -3,7 +3,7 @@
 **Rama:** `nico` | **Archivo tuyo:** `src/graficas.py` | **Reporte:** Análisis de resultados (gráficas) + **armado y formato del PDF final**
 
 ## Prompt para tu IA
-> Soy Nico. Lee CLAUDE.md, DIVISION.md e instrucciones/nico.md. Ayúdame a programar src/graficas.py función por función con matplotlib, explicándome cada una.
+> Soy Nico. Lee CLAUDE.md, CONTEXTO.md, DIVISION.md e instrucciones/nico.md. Ayúdame a programar src/graficas.py función por función con matplotlib, explicándome cada una.
 
 ## Preparación
 `pip install matplotlib`. Prueba que funciona: `python -c "import matplotlib; print(matplotlib.__version__)"`.

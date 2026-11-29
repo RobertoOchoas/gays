@@ -3,7 +3,7 @@
 **Rama:** `isa` | **Archivo tuyo:** `src/reportes.py` | **Reporte:** Objetivos + Análisis de resultados (reportes) + borrador de la Conclusión del equipo
 
 ## Prompt para tu IA
-> Soy Isa. Lee CLAUDE.md, DIVISION.md e instrucciones/isa.md. Ayúdame a programar src/reportes.py función por función, explicándome cada una. Ordenar y filtrar hechos a mano con ciclos.
+> Soy Isa. Lee CLAUDE.md, CONTEXTO.md, DIVISION.md e instrucciones/isa.md. Ayúdame a programar src/reportes.py función por función, explicándome cada una. Ordenar y filtrar hechos a mano con ciclos.
 
 ## Qué debe hacer `menu_reportes(encabezados, matriz, tipos)`
 Submenú (con `while` y `pedir_opcion`):

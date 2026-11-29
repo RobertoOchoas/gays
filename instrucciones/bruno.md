@@ -4,7 +4,7 @@
 Todos dependen de tu módulo, así que tu versión 1 va primero.
 
 ## Prompt para tu IA
-> Soy Bruno. Lee CLAUDE.md, DIVISION.md e instrucciones/bruno.md. Ayúdame a mejorar src/datos.py paso a paso, explicándome cada función.
+> Soy Bruno. Lee CLAUDE.md, CONTEXTO.md, DIVISION.md e instrucciones/bruno.md. Ayúdame a mejorar src/datos.py paso a paso, explicándome cada función.
 
 ## Tu tarea de código
 `datos.py` ya tiene una v0 que funciona. Léela, entiéndela y mejórala **sin cambiar nombres ni parámetros** de las funciones existentes:

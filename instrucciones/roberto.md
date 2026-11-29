@@ -3,7 +3,7 @@
 **Rama:** `roberto` | **Archivos tuyos:** `src/main.py`, `src/utils.py`, README/DIVISION | **Reporte:** Portada, Introducción, Desglose del trabajo por integrante, compilar "Desarrollo del programa"
 
 ## Prompt para tu IA
-> Soy Roberto. Lee CLAUDE.md, DIVISION.md e instrucciones/roberto.md. Ayúdame a revisar main.py y utils.py, integrar las ramas de los demás y preparar la entrega.
+> Soy Roberto. Lee CLAUDE.md, CONTEXTO.md, DIVISION.md e instrucciones/roberto.md. Ayúdame a revisar main.py y utils.py, integrar las ramas de los demás y preparar la entrega.
 
 ## Código
 1. `main.py` y `utils.py` ya corren. Léelos completos: en la defensa te toca explicar cómo se une todo.
