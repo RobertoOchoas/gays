@@ -44,3 +44,6 @@ Para sacar la lista de una columna usa `datos.obtener_columna(matriz, indice)`. 
 - [ ] Opciones 1-4 funcionando, sin tronar con entradas raras
 - [ ] Comparé al menos 2 resultados contra Excel/calculadora
 - [ ] Notas y capturas en `reporte/evan.md`
+
+## Tu análisis (lo más importante ahora)
+Lee `reporte/GUIA_ANALISIS.md`: ahí está tu pregunta, los 4 pasos y un ejemplo completo. Pídele a tu IA: *"Lee reporte/GUIA_ANALISIS.md y explícame paso a paso qué tengo que hacer en mi análisis."*

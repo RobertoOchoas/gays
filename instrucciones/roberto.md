@@ -32,3 +32,6 @@
 - [ ] Merges de las 4 ramas y programa completo probado
 - [ ] Prueba en computadora limpia
 - [ ] Zip y PDF listos antes del viernes
+
+## Tu análisis (lo más importante ahora)
+Lee `reporte/GUIA_ANALISIS.md`: ahí está tu pregunta, los 4 pasos y un ejemplo completo. Pídele a tu IA: *"Lee reporte/GUIA_ANALISIS.md y explícame paso a paso qué tengo que hacer en mi análisis."*

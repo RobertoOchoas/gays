@@ -38,3 +38,6 @@ Submenú (con `while` y `pedir_opcion`):
 - [ ] No truena con entradas raras
 - [ ] Objetivos redactados
 - [ ] Notas y capturas en `reporte/isa.md`
+
+## Tu análisis (lo más importante ahora)
+Lee `reporte/GUIA_ANALISIS.md`: ahí está tu pregunta, los 4 pasos y un ejemplo completo. Pídele a tu IA: *"Lee reporte/GUIA_ANALISIS.md y explícame paso a paso qué tengo que hacer en mi análisis."*

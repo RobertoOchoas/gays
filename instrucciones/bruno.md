@@ -37,3 +37,6 @@ Avisa al grupo en cuanto subas tu v1 (meta: **lunes 30 nov temprano**).
 - [ ] Funciones nuevas listas y probadas
 - [ ] Dataset elegido, en `data/`, con fuente anotada
 - [ ] Notas del reporte en `reporte/bruno.md`
+
+## Tu análisis (lo más importante ahora)
+Lee `reporte/GUIA_ANALISIS.md`: ahí está tu pregunta, los 4 pasos y un ejemplo completo. Pídele a tu IA: *"Lee reporte/GUIA_ANALISIS.md y explícame paso a paso qué tengo que hacer en mi análisis."*
