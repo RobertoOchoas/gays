@@ -6,7 +6,7 @@ El programa ya está terminado y el reporte casi completo en `reporte/BORRADOR.m
 
 | Persona | Qué tiene que mandar |
 |---|---|
-| **Todos** | 1) Su **sección de análisis** (siguiendo `reporte/GUIA_ANALISIS.md`): pregunta, tabla de resultados de las 2 temporadas, capturas, interpretación y cómo lo hace el programa. 2) Su **conclusión individual** (con sus palabras, 5-10 renglones: qué aprendió, qué se le complicó, cómo lo resolvió). 3) **Apellidos y matrícula** para la portada. 4) **Qué hizo realmente** en el proyecto, para el desglose. 5) Su **voto** de dónde aplicar los puntos extra: quiz/actividad más baja o medio término. |
+| **Todos** | 1) Su **sección de análisis** (siguiendo `reporte/GUIA_ANALISIS.md`): pregunta, tabla de resultados de las 2 temporadas, capturas, interpretación y cómo lo hace el programa. 2) Su **conclusión individual** (con sus palabras, 5-10 renglones: qué aprendió, qué se le complicó, cómo lo resolvió). 3) **Apellidos y matrícula** para la portada. 4) **Qué hizo realmente** en el proyecto, para el desglose. |
 | **Roberto** | Además: nombre del profe, preguntarle sobre el uso de IA, revisar todo el borrador y probar el programa en otra compu. |
 | **Nico** | Además: armar el PDF final con formato (ver `instrucciones/nico.md`). |
 
@@ -14,7 +14,6 @@ El programa ya está terminado y el reporte casi completo en `reporte/BORRADOR.m
 ```
 NOMBRE: 
 APELLIDOS Y MATRÍCULA: 
-VOTO PUNTOS EXTRA (quiz o medio término): 
 QUÉ HICE EN EL PROYECTO: 
 
 ## Análisis de <mi nombre>: <tema>
