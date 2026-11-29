@@ -1,33 +1,37 @@
-# Aportación de Nicolás · Distribución de goles de La Liga
+# Análisis de Nicolás · Tiros y goles del equipo local
 
-## Cómo probar el análisis
+## Pregunta
 
-Descomprime `Avance_Proyecto_Integrador.zip`. Copia `src/analisis_nico.py` de esta rama a la carpeta `src` extraída. Desde la raíz extraída, instala `python -m pip install -r requirements.txt` y ejecuta `python src/analisis_nico.py`. La opción solicita un mínimo de goles y genera dos PNG en `salidas/graficas/`. Para integrarla, Robert puede llamar a `menu_analisis_nico(encabezados, matriz)` con los partidos de ambas temporadas. La función devuelve un hallazgo para el TXT del equipo.
+¿Qué relación hay entre la cantidad de tiros del equipo local y los goles que anota en un partido? ¿Cómo cambia esa relación entre 2022–23 y 2023–24?
 
-## Texto base para el PDF
+## Columnas y método
 
-**Pregunta.** ¿Cómo cambió la distribución de goles por partido entre las temporadas 2022–23 y 2023–24, y qué porcentaje de partidos alcanzó un mínimo elegido por el usuario?
+Se cruzan `tiros_local` y `goles_local`. Cada fila aporta un par de valores del mismo partido. El menú permite elegir la temporada y calcula el coeficiente de correlación de Pearson, que mide la dirección y la fuerza de la relación lineal. Se analizaron 380 partidos por temporada.
 
-**Método.** El análisis cruza `temporada` con `goles_totales`. Recorre la matriz, cuenta partidos por temporada y por cantidad de goles y divide los partidos que alcanzan el mínimo entre los partidos de su temporada. El programa imprime una tabla de frecuencias y una tabla resumen con totales y porcentajes. La gráfica de líneas muestra la frecuencia de cada total de goles y la de barras compara los porcentajes para el mínimo seleccionado.
+## Resultados
 
-| Mínimo | 2022–23 | 2023–24 | Cambio |
-|---|---:|---:|---:|
-| 3 goles | 181/380 (47.63%) | 175/380 (46.05%) | −1.58 puntos porcentuales |
-| 4 goles | 86/380 (22.63%) | 103/380 (27.11%) | +4.47 puntos porcentuales |
-| 0 goles | 380/380 (100%) | 380/380 (100%) | 0 puntos porcentuales |
+| Temporada | Partidos | Tiros locales por partido | Goles locales por partido | Pearson (r) |
+|---|---:|---:|---:|---:|
+| 2022–23 | 380 | 13.94 | 1.46 | 0.2703 |
+| 2023–24 | 380 | 13.86 | 1.48 | 0.1867 |
 
-**Interpretación.** Con un mínimo de tres goles, la proporción bajó ligeramente. Con cuatro, subió. En el conteo de frecuencias, los partidos con exactamente tres goles bajaron de 95 a 72. Esto explica cómo pudo bajar el porcentaje de tres o más aunque subiera el de cuatro o más.
+Los coeficientes se recalcularon a partir de los dos CSV de La Liga. En la consola se muestran redondeados a **0.27** y **0.19**.
 
-**Pruebas para documentar.** Comparar la salida con las tres filas anteriores, escribir una letra y un número fuera del rango permitido, y abrir ambos PNG. Los valores de referencia se calcularon a partir de los dos CSV.
+En ambas temporadas la asociación lineal fue positiva y débil. El coeficiente bajó aproximadamente 0.08 en 2023–24, lo que indica una asociación lineal más débil en los partidos observados. El conteo de tiros por sí solo explica poco de la variación en goles y el análisis no permite atribuir el cambio a una causa.
 
-**Para cerrar la sección.** Inserta las dos gráficas reales, describe en tus palabras cómo verificaste los conteos y añade tu conclusión individual sobre lo que aprendiste. El TXT del equipo requiere al menos cinco hallazgos. Este módulo aporta uno para el umbral elegido.
+## Cómo funciona el programa
 
-## Estado y autoría
+La función `analisis_nico` de [src/analisis.py](https://github.com/RobertoOchoas/gays/blob/main/src/analisis.py) recibe la temporada elegida como una tupla con el nombre, los encabezados y la matriz de partidos. Busca las dos columnas, extrae sus valores en listas y calcula sus promedios. Un ciclo `for` recorre los pares y acumula los productos de sus desviaciones respecto a los promedios y las desviaciones al cuadrado. De esas sumas obtiene Pearson. Con `if` y `elif` clasifica la fuerza de la relación y, si se pidió graficar, usa Matplotlib para guardar una dispersión.
 
-| Aporte | Evidencia |
-|---|---|
-| Claude con Robert | El historial acredita a Claude en la base en Python, el borrador de reporte y la respuesta a Nico. La respuesta propone reutilizar los módulos y hacer un análisis breve por persona. Canvas indica dos gráficas por integrante. |
-| Robert y la versión que compartió | El ZIP incluye los dos CSV de La Liga, una guía para reproducir las pruebas y ambos documentos de revisión. La guía reporta pruebas de media, exportación y cinco tipos de gráfica. El commit registra quién compartió el archivo, pero el ZIP no separa la autoría de Robert y su ChatGPT. |
-| ChatGPT de Nico | Revisé Canvas, publiqué la propuesta previa, comprobé los CSV y agregué en esta rama el análisis individual, sus resultados de referencia y estas notas. |
+## Gráficas y pruebas para el PDF
 
-Siguiente punto de integración: Robert conecta las opciones individuales al programa común. Cada integrante aporta su cruce, resumen, dos gráficas, filtro, prueba e interpretación. Nico reúne las secciones en el PDF y el equipo decide dónde aplica los bonos.
+Ejecutar `python src/main.py` desde la versión actual de `main`. Elegir **6 → 5** y correr ambas temporadas. En cada dispersión, X representa los tiros y Y los goles del equipo local. Cada punto corresponde a un partido. Los puntos con el mismo par de valores pueden quedar superpuestos.
+
+| Temporada elegida | Salida esperada en consola | PNG esperado en `salidas/graficas/` |
+|---|---|---|
+| 2022–2023 | `correlación 0.27`, relación débil | `nico_tiros_vs_goles_2022-2023.png` |
+| 2023–2024 | `correlación 0.19`, relación débil | `nico_tiros_vs_goles_2023-2024.png` |
+
+Pendiente para cerrar el PDF: guardar las capturas de consola y los dos PNG en `reporte/img/`, registrar el resultado observado de cada prueba y añadir la conclusión individual de Nicolás sobre qué aprendió y cómo comprobó el cálculo.
+
+[Guía de análisis del equipo](https://github.com/RobertoOchoas/gays/blob/main/reporte/GUIA_ANALISIS.md)
