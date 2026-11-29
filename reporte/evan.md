@@ -1,4 +1,4 @@
-# Aportación de Evan Jáuregui Borbón ([MATRÍCULA])
+# Aportación de Evan Jáuregui Borbón (A01789468)
 
 **Qué hice en el proyecto.** [Evan: confirma o corrige] Me encargué del módulo `estadisticas.py` (las 10 medidas estadísticas calculadas a mano, el ordenamiento por selección y la correlación) y de mi análisis de goles por temporada.
 

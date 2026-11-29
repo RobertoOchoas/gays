@@ -1,4 +1,4 @@
-# Aportación de Bruno [APELLIDOS] ([MATRÍCULA])
+# Aportación de Bruno Preciado Aceves (A01644431)
 
 **Qué hice en el proyecto.** [Bruno: confirma o corrige] Me encargué del módulo `datos.py` (lectura del CSV, detección de separador y tipos de columna, filtros y agrupación), de la descripción del dataset de La Liga y del marco teórico, y de mi análisis de tiros por gol.
 
