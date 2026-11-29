@@ -29,8 +29,4 @@ Salida del programa (menú 6 → 1, las dos temporadas):
 
 ## Mi conclusión individual
 
-[ESCRÍBELA TÚ, Roberto. 5-10 renglones con tus palabras. Ideas para guiarte:
-- ¿Qué aprendiste de programar el análisis (promedios con `for`, leer un CSV, graficar)?
-- ¿Qué se te complicó (por ejemplo, las funciones con `def` y `main`, coordinar al equipo, Git) y cómo lo resolviste?
-- ¿Qué te sorprendió de los datos de La Liga?
-- ¿Cómo te sirve esto para algo tuyo (por ejemplo, analizar las ventas de tu negocio o tus datos de trading)?]
+En este proyecto apliqué lo que aprendimos de funciones y, con ayuda de IA, investigué cómo leer archivos CSV en Python; así conocí la librería csv, que es la que usamos para leer los datos. Con las librerías csv, matplotlib, math y os creamos el programa, y con las funciones aplicamos la programación modular, para que cada función haga una tarea específica. Usamos ciclos while y for para que las estadísticas se calcularan con puro código y de forma automática, sin hacerlas a mano. Mi parte fue calcular el promedio de goles del equipo local contra el visitante y la diferencia en porcentaje, y con eso comprobé que sí existe la ventaja de jugar en casa. Me llevo todo esto para futuros proyectos de programación y para los retos que se me presenten en mi carrera.
