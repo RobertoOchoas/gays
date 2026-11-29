@@ -25,12 +25,30 @@ def convertir_valor(texto):
         return texto
 
 
+def detectar_separador(primera_linea):
+    """Regresa ';' si la primera línea tiene más ';' que ',', si no regresa ','."""
+    if primera_linea.count(";") > primera_linea.count(","):
+        return ";"
+    return ","
+
+
 def cargar_csv(ruta):
     """Lee un CSV y regresa (encabezados, matriz). Las filas incompletas se ignoran."""
     with open(ruta, newline="", encoding="utf-8-sig") as archivo:
-        lector = csv.reader(archivo)
-        filas = list(lector)
-    encabezados = tuple(filas[0])
+        primera = archivo.readline()
+        separador = detectar_separador(primera)
+        archivo.seek(0)
+        lector = csv.reader(archivo, delimiter=separador)
+        filas = []
+        for fila in lector:
+            if len(fila) > 0:
+                filas.append(fila)
+    if len(filas) == 0:
+        raise IndexError("Archivo vacío")
+    limpios = []
+    for nombre in filas[0]:
+        limpios.append(nombre.strip())
+    encabezados = tuple(limpios)
     matriz = []
     for fila in filas[1:]:
         if len(fila) == len(encabezados):
@@ -81,6 +99,41 @@ def obtener_columna(matriz, indice):
         if fila[indice] != "":
             valores.append(fila[indice])
     return valores
+
+
+def valores_unicos(matriz, indice):
+    """Regresa la lista de valores sin repetir de una columna."""
+    unicos = []
+    for fila in matriz:
+        if fila[indice] != "" and fila[indice] not in unicos:
+            unicos.append(fila[indice])
+    return unicos
+
+
+def contar_valores(matriz, indice):
+    """Regresa un diccionario {valor: cuántas veces aparece}."""
+    conteo = {}
+    for fila in matriz:
+        valor = fila[indice]
+        if valor != "":
+            if valor in conteo:
+                conteo[valor] = conteo[valor] + 1
+            else:
+                conteo[valor] = 1
+    return conteo
+
+
+def agrupar(matriz, indice_texto, indice_num):
+    """Regresa un diccionario {categoría: lista de números de esa categoría}."""
+    grupos = {}
+    for fila in matriz:
+        categoria = fila[indice_texto]
+        valor = fila[indice_num]
+        if categoria != "" and isinstance(valor, (int, float)):
+            if categoria not in grupos:
+                grupos[categoria] = []
+            grupos[categoria].append(valor)
+    return grupos
 
 
 def filtrar_filas(matriz, indice, valor):

@@ -1,5 +1,7 @@
 # División del trabajo
 
+> **Actualización:** el programa ya está completo y funcionando en `main`, y hay un borrador del reporte en `reporte/BORRADOR.md`. Ahora la tarea de cada quien es: **entender y poder explicar su módulo** (léelo con tu IA, pruébalo, mejóralo si quieres), adaptarlo al dataset real y **escribir/ajustar su parte del reporte** con resultados reales. Las conclusiones individuales las escribe cada quien.
+
 ## Qué pide el proyecto (resumen)
 - **Programa (15%)**: Python, menú con mínimo 3 opciones: **estadísticas, reportes y gráficas**, cada una con su submenú. Usa 1 o 2 CSV. El usuario configura qué estadística quiere ver. Debe usar `if`, `while/for`, funciones, listas, matrices y tuplas, y una librería para leer archivos y graficar.
 - **Reporte PDF (85%)**: portada, introducción, marco teórico, objetivos, desarrollo del programa, análisis de resultados, conclusión individual (una por persona), conclusión del equipo y desglose del trabajo por integrante.
