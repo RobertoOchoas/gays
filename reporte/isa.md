@@ -1,4 +1,4 @@
-# Aportación de Isa [APELLIDOS] ([MATRÍCULA])
+# Aportación de Isabella Calderón Palencia ([MATRÍCULA])
 
 **Qué hice en el proyecto.** [Isa: confirma o corrige] Me encargué del módulo `reportes.py` (reporte general, top N, filtros, reporte por categoría y exportar a archivo), de los objetivos del reporte y de mi análisis de victorias en casa.
 

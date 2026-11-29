@@ -8,12 +8,12 @@
 - Tecnológico de Monterrey
 - Pensamiento algorítmico (TC1037), grupo 503
 - **Proyecto Integrador: Análisis de datos de La Liga española con Python**
-- Profesor(a): [nombre]
+- Profesores: Diego David Avalos De la Torre y Tania del Carmen Rodríguez Flores
 - Equipo:
   - Roberto Ochoa Silva, A01985980
   - Bruno [apellidos], [matrícula]
-  - Evan [apellidos], [matrícula]
-  - Isa [apellidos], [matrícula]
+  - Evan Jáuregui Borbón, [matrícula]
+  - Isabella Calderón Palencia, [matrícula]
   - Nicolás Melo Sifuentes, A01985066
 - Fecha: 4 de diciembre de 2026
 
