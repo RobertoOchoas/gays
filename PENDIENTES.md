@@ -1,5 +1,7 @@
 # LO QUE FALTA, Y CÓMO ENTREGARLO
 
+> **Actualización 29 nov:** los análisis de todos ya están escritos (`reporte/<nombre>.md`). A cada quien solo le falta: **apellidos y matrícula, corregir su párrafo "Qué hice" y su conclusión individual**. Cada uno tiene su PDF con instrucciones y un ejemplo en `reporte/pendientes_individuales/`.
+
 El programa ya está terminado y el reporte casi completo en `reporte/BORRADOR.md`. **A cada quien solo le falta lo de su fila.** Cuando lo tengas, mándalo (ver abajo) y Roberto lo integra al reporte final.
 
 ## Qué manda cada quien
