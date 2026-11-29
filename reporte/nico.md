@@ -1,4 +1,8 @@
-# Análisis de Nicolás · Tiros y goles del equipo local
+# Mi aportación al proyecto · Nicolás Melo Sifuentes
+
+**Qué hice en el proyecto.** Revisé los requisitos de Canvas y trabajé el análisis de tiros y goles del local. Para mi sección, comparé las dos temporadas y revisé cómo se obtienen los valores de Pearson. También me toca reunir las secciones del equipo y dar formato al PDF final.
+
+**Voto para los puntos extra.** Pendiente de confirmar con el equipo.
 
 ## Pregunta
 
@@ -6,7 +10,7 @@
 
 ## Columnas y método
 
-Se cruzan `tiros_local` y `goles_local`. Cada fila aporta un par de valores del mismo partido. El menú permite elegir la temporada y calcula el coeficiente de correlación de Pearson, que mide la dirección y la fuerza de la relación lineal. Se analizaron 380 partidos por temporada.
+Crucé `tiros_local` y `goles_local`. Cada fila aporta un par de valores del mismo partido. El menú permite elegir la temporada y calcula el coeficiente de correlación de Pearson, que mide la dirección y la fuerza de la relación lineal. Analicé 380 partidos por temporada.
 
 ## Resultados
 
@@ -15,9 +19,9 @@ Se cruzan `tiros_local` y `goles_local`. Cada fila aporta un par de valores del 
 | 2022–23 | 380 | 13.94 | 1.46 | 0.2703 |
 | 2023–24 | 380 | 13.86 | 1.48 | 0.1867 |
 
-Los coeficientes se recalcularon a partir de los dos CSV de La Liga. En la consola se muestran redondeados a **0.27** y **0.19**.
+Comprobé los coeficientes a partir de los dos CSV de La Liga. En la consola se muestran redondeados a **0.27** y **0.19**.
 
-En ambas temporadas la asociación lineal fue positiva y débil. El coeficiente bajó aproximadamente 0.08 en 2023–24, lo que indica una asociación lineal más débil en los partidos observados. El conteo de tiros por sí solo explica poco de la variación en goles y el análisis no permite atribuir el cambio a una causa.
+Encontré una asociación lineal positiva y débil en ambas temporadas. El coeficiente bajó aproximadamente 0.08 en 2023–24, lo que indica una asociación lineal más débil en los partidos observados. El conteo de tiros por sí solo explica poco de la variación en goles y el análisis no permite atribuir el cambio a una causa.
 
 ## Cómo funciona el programa
 
@@ -32,6 +36,10 @@ Ejecutar `python src/main.py` desde la versión actual de `main`. Elegir **6 →
 | 2022–2023 | `correlación 0.27`, relación débil | `nico_tiros_vs_goles_2022-2023.png` |
 | 2023–2024 | `correlación 0.19`, relación débil | `nico_tiros_vs_goles_2023-2024.png` |
 
-Pendiente para cerrar el PDF: guardar las capturas de consola y los dos PNG en `reporte/img/`, registrar el resultado observado de cada prueba y añadir la conclusión individual de Nicolás sobre qué aprendió y cómo comprobó el cálculo.
+Me falta adjuntar las capturas de consola y los dos PNG en `reporte/img/` y registrar las salidas del menú.
+
+## Mi conclusión individual
+
+En este análisis trabajé con la correlación de Pearson para comparar los tiros y los goles del equipo local. Lo que tuve que aclarar fue cómo interpretar un resultado positivo pero débil. Comparé los coeficientes de las dos temporadas y vi que la relación era débil en ambas, aunque disminuyó en la segunda. Al revisar el cálculo entendí por qué cada número de tiros debe emparejarse con los goles del mismo partido. También entendí que esta medida describe una tendencia general y que el número de tiros por sí solo explica poco de cuántos goles se anotan.
 
 [Guía de análisis del equipo](https://github.com/RobertoOchoas/gays/blob/main/reporte/GUIA_ANALISIS.md)
