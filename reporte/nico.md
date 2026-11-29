@@ -2,7 +2,7 @@
 
 **Qué hice en el proyecto.** Revisé los requisitos de Canvas y trabajé el análisis de tiros y goles del local. Para mi sección, comparé las dos temporadas y revisé cómo se obtienen los valores de Pearson. También me toca reunir las secciones del equipo y dar formato al PDF final.
 
-**Voto para los puntos extra.** Pendiente de confirmar con el equipo.
+**Voto para los puntos extra.** Mi voto es aplicar ambos bonos al examen de medio término.
 
 ## Pregunta
 
