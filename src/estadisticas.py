@@ -1,14 +1,8 @@
-# estadisticas.py  (dueño: Evan)
-# Submenú de ESTADÍSTICAS. Todo se calcula a mano con ciclos.
-#
-# CONTRATO: menu_estadisticas(encabezados, matriz, tipos)
-
 import math
 
 import datos
 from utils import titulo, pausar, pedir_opcion, elegir_columna, imprimir_tabla
 
-# Tupla con los nombres de las estadísticas disponibles (el usuario elige una)
 NOMBRES = ("Suma", "Conteo", "Media", "Mediana", "Moda", "Mínimo",
            "Máximo", "Rango", "Varianza", "Desviación estándar")
 
@@ -129,10 +123,10 @@ def desviacion_estandar(lista):
 
 
 def correlacion(lista_x, lista_y):
-    """Correlación de Pearson entre dos listas del mismo tamaño (-1 a 1)."""
+    """Correlación de Pearson entre dos listas. Regresa None si no se puede calcular."""
     n = conteo(lista_x)
     if n == 0 or n != conteo(lista_y):
-        return 0
+        return None
     mx = media(lista_x)
     my = media(lista_y)
     arriba = 0
@@ -145,7 +139,7 @@ def correlacion(lista_x, lista_y):
         suma_x = suma_x + dx ** 2
         suma_y = suma_y + dy ** 2
     if suma_x == 0 or suma_y == 0:
-        return 0
+        return None
     return arriba / math.sqrt(suma_x * suma_y)
 
 
@@ -191,7 +185,9 @@ def una_estadistica(encabezados, matriz, numericas):
     numero = pedir_opcion("¿Qué estadística quieres? ", 1, len(NOMBRES))
     lista = datos.obtener_columna(matriz, indice)
     resultado = calcular(numero, lista)
-    print("\n" + NOMBRES[numero - 1], "de", encabezados[indice], "=", formato(resultado))
+    texto = f"{NOMBRES[numero - 1]} de {encabezados[indice]} = {formato(resultado)}"
+    print(texto)
+    return texto
 
 
 def resumen(encabezados, matriz, numericas):
@@ -237,6 +233,9 @@ def comparar(encabezados, matriz, numericas):
     print("\nMedia de", encabezados[a], "=", formato(media(lista_a)))
     print("Media de", encabezados[b], "=", formato(media(lista_b)))
     r = correlacion(lista_a, lista_b)
+    if r is None:
+        print("La correlación requiere pares de datos y variación en ambas columnas.")
+        return
     print("Correlación =", formato(r))
     if r > 0.5:
         print("Relación positiva fuerte: cuando una sube, la otra también.")

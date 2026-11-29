@@ -1,7 +1,3 @@
-# utils.py  (dueño: Roberto)
-# Funciones de apoyo que usan TODOS los módulos. No cambiar nombres ni parámetros.
-
-
 def titulo(texto):
     """Imprime un título con líneas."""
     print()
@@ -39,11 +35,7 @@ def pedir_texto(mensaje):
 
 
 def elegir_columna(encabezados, indices, mensaje):
-    """
-    Muestra las columnas cuyos índices están en la lista 'indices' y
-    regresa el índice REAL (posición en encabezados) de la que elija el usuario.
-    Ejemplo: elegir_columna(encabezados, columnas_numericas(tipos), "Columna: ")
-    """
+    """Muestra las opciones y devuelve la columna que eligió el usuario."""
     for numero in range(len(indices)):
         print(" ", numero + 1, "-", encabezados[indices[numero]])
     eleccion = pedir_opcion(mensaje, 1, len(indices))
@@ -51,28 +43,24 @@ def elegir_columna(encabezados, indices, mensaje):
 
 
 def imprimir_tabla(encabezados, filas, maximo_filas=20):
-    """
-    Imprime una tabla alineada.
-    encabezados: tupla o lista de nombres. filas: lista de listas.
-    Solo muestra las primeras 'maximo_filas' filas.
-    """
-    anchos = []
-    for i in range(len(encabezados)):
-        anchos.append(len(str(encabezados[i])))
+    """Imprime hasta maximo_filas registros con sus encabezados."""
     mostrar = filas[:maximo_filas]
-    for fila in mostrar:
-        for i in range(len(fila)):
-            if len(str(fila[i])) > anchos[i]:
-                anchos[i] = len(str(fila[i]))
-    linea = ""
-    for i in range(len(encabezados)):
-        linea = linea + str(encabezados[i]).ljust(anchos[i] + 2)
-    print(linea)
-    print("-" * len(linea))
-    for fila in mostrar:
+    anchos = []
+    for columna in range(len(encabezados)):
+        ancho = len(str(encabezados[columna]))
+        for fila in mostrar:
+            largo = len(str(fila[columna]))
+            if largo > ancho:
+                ancho = largo
+        anchos.append(ancho)
+
+    for numero, fila in enumerate([encabezados] + mostrar):
         linea = ""
-        for i in range(len(fila)):
-            linea = linea + str(fila[i]).ljust(anchos[i] + 2)
+        for columna in range(len(encabezados)):
+            texto = str(fila[columna])
+            linea += texto.ljust(anchos[columna] + 2)
         print(linea)
+        if numero == 0:
+            print("-" * len(linea))
     if len(filas) > maximo_filas:
         print("... y", len(filas) - maximo_filas, "filas más")

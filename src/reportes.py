@@ -1,8 +1,4 @@
-# reportes.py  (dueño: Isa)
-# Submenú de REPORTES: general, top N, filtros, por categoría y exportar.
-#
-# CONTRATO: menu_reportes(encabezados, matriz, tipos)
-
+import csv
 import os
 
 import datos
@@ -141,13 +137,10 @@ def exportar(ultimo):
     nombre = pedir_texto("Nombre del archivo (sin extensión): ")
     ruta = os.path.join(CARPETA_SALIDAS, nombre + ".csv")
     columnas, filas = ultimo
-    with open(ruta, "w", encoding="utf-8") as archivo:
-        archivo.write(",".join(str(c) for c in columnas) + "\n")
-        for fila in filas:
-            textos = []
-            for celda in fila:
-                textos.append(str(celda))
-            archivo.write(",".join(textos) + "\n")
+    with open(ruta, "w", newline="", encoding="utf-8") as archivo:
+        escritor = csv.writer(archivo)
+        escritor.writerow(columnas)
+        escritor.writerows(filas)
     print("Reporte guardado en:", os.path.abspath(ruta))
 
 
