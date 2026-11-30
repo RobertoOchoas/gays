@@ -1,8 +1,3 @@
-# graficas.py  (dueño: Nico)
-# Submenú de GRÁFICAS con matplotlib. Cada gráfica se guarda en salidas/graficas/.
-#
-# CONTRATO: menu_graficas(encabezados, matriz, tipos)
-
 import os
 
 import matplotlib.pyplot as plt
@@ -17,6 +12,10 @@ def guardar_y_mostrar(nombre):
     """Guarda la figura actual como PNG, intenta mostrarla y la cierra."""
     os.makedirs(CARPETA, exist_ok=True)
     ruta = os.path.join(CARPETA, nombre + ".png")
+    copia = 2
+    while os.path.exists(ruta):
+        ruta = os.path.join(CARPETA, f"{nombre}_{copia}.png")
+        copia += 1
     plt.tight_layout()
     plt.savefig(ruta)
     print("Gráfica guardada en:", os.path.abspath(ruta))
@@ -120,7 +119,6 @@ def grafica_pastel(encabezados, matriz, textos):
     pares = []
     for categoria in conteo:
         pares.append((conteo[categoria], str(categoria)))
-    # ordenar de mayor a menor (selección)
     for i in range(len(pares)):
         pos = i
         for j in range(i + 1, len(pares)):

@@ -1,14 +1,9 @@
-# analisis.py  (equipo: una pregunta por integrante)
-# Cada integrante analiza 2 columnas y un cruce de datos de La Liga.
-# La opción 6 escribe las conclusiones en salidas/conclusiones.txt (puntos extra, opción 1).
-#
-# CONTRATO: menu_analisis()   (carga él solo los dos CSV de La Liga)
-
 import os
 
 import matplotlib.pyplot as plt
 
 import datos
+from estadisticas import correlacion
 from utils import titulo, pausar, pedir_opcion
 
 CARPETA = os.path.dirname(os.path.abspath(__file__))
@@ -63,10 +58,10 @@ def elegir_temporada(temporadas):
     """El usuario elige la temporada; regresa (nombre, encabezados, matriz)."""
     for i in range(len(temporadas)):
         print(" ", i + 1, "-", temporadas[i][0])
-    return temporadas[pedir_opcion("Temporada: ", 1, len(temporadas)) - 1]
+    opcion = pedir_opcion("Temporada: ", 1, len(temporadas))
+    return temporadas[opcion - 1]
 
 
-# ---------- Roberto: goles_local vs goles_visitante ----------
 def analisis_roberto(temporada, graficar):
     """¿Se meten más goles de local o de visitante?"""
     nombre, enc, matriz = temporada
@@ -74,6 +69,8 @@ def analisis_roberto(temporada, graficar):
     visitas = datos.obtener_columna(matriz, col(enc, "goles_visitante"))
     p_local = promedio(locales)
     p_visita = promedio(visitas)
+    if p_visita == 0:
+        return f"[Roberto] En {nombre} el promedio visitante fue cero. La diferencia porcentual no se puede calcular."
     diferencia = (p_local - p_visita) / p_visita * 100
     texto = ("[Roberto] En " + nombre + " los locales anotaron " + str(round(p_local, 2)) +
              " goles por partido y los visitantes " + str(round(p_visita, 2)) +
@@ -87,15 +84,19 @@ def analisis_roberto(temporada, graficar):
     return texto
 
 
-# ---------- Bruno: tiros_local + tiros_visitante vs goles ----------
 def analisis_bruno(temporada, graficar):
     """¿Cuántos tiros se necesitan para meter un gol?"""
     nombre, enc, matriz = temporada
+    columna_local = col(enc, "tiros_local")
+    columna_visita = col(enc, "tiros_visitante")
+    columna_goles = col(enc, "goles_totales")
     tiros = 0
     goles = 0
     for fila in matriz:
-        tiros = tiros + fila[col(enc, "tiros_local")] + fila[col(enc, "tiros_visitante")]
-        goles = goles + fila[col(enc, "goles_totales")]
+        tiros = tiros + fila[columna_local] + fila[columna_visita]
+        goles = goles + fila[columna_goles]
+    if goles == 0:
+        return f"[Bruno] En {nombre} no hubo goles para calcular los tiros por gol."
     tiros_por_gol = tiros / goles
     texto = ("[Bruno] En " + nombre + " hubo " + str(tiros) + " tiros y " + str(goles) +
              " goles: se necesitaron " + str(round(tiros_por_gol, 2)) + " tiros por cada gol.")
@@ -108,7 +109,6 @@ def analisis_bruno(temporada, graficar):
     return texto
 
 
-# ---------- Evan: goles_totales por temporada ----------
 def analisis_evan(temporadas, graficar):
     """¿Qué temporada tuvo más goles por partido?"""
     nombres = []
@@ -118,8 +118,10 @@ def analisis_evan(temporadas, graficar):
         medias.append(promedio(datos.obtener_columna(matriz, col(enc, "goles_totales"))))
     if medias[1] > medias[0]:
         cambio = "subió"
-    else:
+    elif medias[1] < medias[0]:
         cambio = "bajó"
+    else:
+        cambio = "se mantuvo"
     texto = ("[Evan] El promedio de goles por partido " + cambio + " de " + str(round(medias[0], 2)) +
              " (" + nombres[0] + ") a " + str(round(medias[1], 2)) + " (" + nombres[1] + ").")
     if graficar:
@@ -132,14 +134,15 @@ def analisis_evan(temporadas, graficar):
     return texto
 
 
-# ---------- Isa: resultado por equipo local ----------
 def analisis_isa(temporada, n, graficar):
     """¿Qué equipos ganan más partidos en casa? (top N)"""
     nombre, enc, matriz = temporada
+    columna_equipo = col(enc, "local")
+    columna_resultado = col(enc, "resultado")
     victorias = {}
     for fila in matriz:
-        if fila[col(enc, "resultado")] == "Victoria local":
-            equipo = fila[col(enc, "local")]
+        if fila[columna_resultado] == "Victoria local":
+            equipo = fila[columna_equipo]
             if equipo in victorias:
                 victorias[equipo] = victorias[equipo] + 1
             else:
@@ -147,7 +150,6 @@ def analisis_isa(temporada, n, graficar):
     pares = []
     for equipo in victorias:
         pares.append((victorias[equipo], equipo))
-    # ordenamiento por selección, de mayor a menor
     for i in range(len(pares)):
         pos = i
         for j in range(i + 1, len(pares)):
@@ -157,12 +159,11 @@ def analisis_isa(temporada, n, graficar):
         pares[i] = pares[pos]
         pares[pos] = temporal
     top = pares[:n]
-    nombres_top = ""
-    for i in range(len(top)):
-        nombres_top = nombres_top + top[i][1] + " (" + str(top[i][0]) + ")"
-        if i < len(top) - 1:
-            nombres_top = nombres_top + ", "
-    texto = "[Isa] En " + nombre + " los " + str(n) + " equipos con más victorias en casa fueron: " + nombres_top + "."
+    nombres_top = []
+    for cantidad, equipo in top:
+        nombres_top.append(f"{equipo} ({cantidad})")
+    lista_equipos = ", ".join(nombres_top)
+    texto = f"[Isa] En {nombre} los {n} equipos con más victorias en casa fueron: {lista_equipos}."
     if graficar:
         etiquetas = []
         valores = []
@@ -178,33 +179,33 @@ def analisis_isa(temporada, n, graficar):
     return texto
 
 
-# ---------- Nico: tiros_local vs goles_local ----------
 def analisis_nico(temporada, graficar):
     """¿Más tiros significa más goles? (correlación de Pearson)"""
     nombre, enc, matriz = temporada
-    xs = datos.obtener_columna(matriz, col(enc, "tiros_local"))
-    ys = datos.obtener_columna(matriz, col(enc, "goles_local"))
-    mx = promedio(xs)
-    my = promedio(ys)
-    arriba = 0
-    suma_x = 0
-    suma_y = 0
-    for i in range(len(xs)):
-        arriba = arriba + (xs[i] - mx) * (ys[i] - my)
-        suma_x = suma_x + (xs[i] - mx) ** 2
-        suma_y = suma_y + (ys[i] - my) ** 2
-    r = arriba / ((suma_x * suma_y) ** 0.5)
-    if r >= 0.5:
+    columna_tiros = col(enc, "tiros_local")
+    columna_goles = col(enc, "goles_local")
+    tiros = []
+    goles = []
+    for partido in matriz:
+        tiros_local = partido[columna_tiros]
+        goles_local = partido[columna_goles]
+        if isinstance(tiros_local, (int, float)) and isinstance(goles_local, (int, float)):
+            tiros.append(tiros_local)
+            goles.append(goles_local)
+
+    r = correlacion(tiros, goles)
+    if r is None:
+        return f"[Nico] En {nombre} los datos no permiten calcular la correlación."
+    if abs(r) >= 0.5:
         fuerza = "fuerte"
-    elif r >= 0.3:
+    elif abs(r) >= 0.3:
         fuerza = "moderada"
     else:
         fuerza = "débil"
-    texto = ("[Nico] En " + nombre + " la correlación entre tiros y goles del local es " +
-             str(round(r, 2)) + " (relación " + fuerza + "): tirar más ayuda, pero no garantiza goles.")
+    texto = f"[Nico] En {nombre} la correlación entre tiros y goles del local es {r:.2f} (relación {fuerza})."
     if graficar:
         plt.figure(figsize=(7, 5))
-        plt.scatter(xs, ys, alpha=0.5)
+        plt.scatter(tiros, goles, alpha=0.5)
         plt.title("Tiros vs goles del local, " + nombre + " (r = " + str(round(r, 2)) + ")")
         plt.xlabel("Tiros del local")
         plt.ylabel("Goles del local")

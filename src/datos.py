@@ -1,13 +1,4 @@
-# datos.py  (dueño: Bruno)
-# Lectura y preparación del CSV. Todos los demás módulos dependen de este.
-#
-# FORMATO QUE REGRESA (contrato, no cambiar):
-#   encabezados -> TUPLA de nombres de columnas      ("id", "fecha", "precio", ...)
-#   matriz      -> LISTA DE LISTAS, una lista por fila   [[1, "2026-01-05", 350], ...]
-#   tipos       -> LISTA con "num" o "texto" por columna ["num", "texto", "num", ...]
-#
-# Esta es la versión v0 que dejó Roberto para que el programa corra desde el día 1.
-# Bruno: léela completa, entiéndela y mejórala (ver instrucciones/bruno.md).
+"""Lectura del CSV y operaciones por columna para los tres submenús."""
 
 import csv
 

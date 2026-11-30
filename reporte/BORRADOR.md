@@ -109,26 +109,69 @@ Con `matplotlib.pyplot` hacemos gráficas de **barras** (`plt.bar`), **línea** 
 Los datos viajan entre módulos siempre igual: `encabezados` (tupla), `matriz` (lista de listas) y `tipos` (lista con "num" o "texto").
 
 ### 4.2 Menú principal (`main.py`)
-Un ciclo `while True` muestra: 1 Estadísticas, 2 Reportes, 3 Gráficas, 4 Información del dataset, 5 Cargar otro CSV, 6 Análisis del equipo, 0 Salir. Con `if/elif` se decide a qué submenú ir. Todas las entradas pasan por `pedir_opcion`, que usa `try/except` y un `while` para que el programa no truene si el usuario escribe letras o un número fuera de rango.
-[Captura del menú principal]
+Al iniciar, el programa carga `data/laliga_2022_2023.csv` y muestra en el menú cuál es el CSV actual. Un ciclo `while True` muestra: 1 Estadísticas, 2 Reportes, 3 Gráficas, 4 Información del dataset, 5 Cargar otro CSV (por ejemplo `data/laliga_2023_2024.csv`), 6 Análisis del equipo y 0 Salir. Con `if/elif` se decide a qué submenú ir. Todas las entradas pasan por `pedir_opcion`, que usa `try/except` y un `while` para que el programa no truene si el usuario escribe letras o un número fuera de rango. Si la ruta del CSV no existe, el programa avisa y sigue funcionando.
+
+Salida real del menú principal:
+
+```
+==================================================
+MENÚ PRINCIPAL
+==================================================
+CSV actual: laliga_2022_2023.csv
+1 - Estadísticas
+2 - Reportes
+3 - Gráficas
+4 - Ver información del dataset
+5 - Cargar otro archivo CSV
+6 - Análisis del equipo (La Liga) y conclusiones .txt
+0 - Salir
+Elige una opción:
+```
 
 ### 4.3 Lectura del archivo (`datos.py`)
 `cargar_csv` lee la primera línea para saber si el separador es `,` o `;`, usa `csv.reader` para leer las filas, ignora las vacías o incompletas y convierte cada celda con `convertir_valor` (intenta `int`, luego `float`, si no la deja como texto). `detectar_tipos` marca cada columna como numérica si todos sus valores son números. Otras funciones: `obtener_columna`, `filtrar_filas`, `valores_unicos`, `contar_valores` y `agrupar`.
 
 ### 4.4 Estadísticas (`estadisticas.py`)
 Diez funciones hechas a mano: suma, conteo, media, mediana, moda, mínimo, máximo, rango (tupla), varianza y desviación estándar, más la correlación. La mediana usa un ordenamiento por selección propio. Submenú: elegir columna y estadística (**aquí el usuario configura qué estadística ver**), resumen completo, estadística por categoría y comparar dos columnas.
-[Captura]
 
 ### 4.5 Reportes (`reportes.py`)
 Reporte general, top N mayores o menores (tuplas `(valor, fila)` ordenadas con burbuja), filtros por texto o número, reporte por categoría (matriz `[categoría, cantidad, suma, promedio]`) y exportar el último reporte a un CSV en `salidas/` (**escritura de archivos**).
-[Captura]
 
 ### 4.6 Gráficas (`graficas.py`)
-Barras, línea, dispersión, histograma y pastel, con columnas elegidas por el usuario. Todas se guardan en `salidas/graficas/`.
-[Captura de 2 o 3 gráficas]
+Barras, línea, dispersión, histograma y pastel, con columnas elegidas por el usuario. Todas se guardan como PNG en `salidas/graficas/`; si ya existe una gráfica con el mismo nombre, se guarda como copia (`_2`, `_3`) para no borrar la anterior.
 
 ### 4.7 Análisis del equipo (`analisis.py`)
-Carga las dos temporadas y tiene una función por integrante que cruza dos columnas (ver sección 5). La opción 6 escribe `salidas/conclusiones.txt` con 9 conclusiones calculadas.
+Carga las dos temporadas y tiene una función por integrante que cruza dos columnas (ver sección 5). La opción 6 escribe `salidas/conclusiones.txt` con 9 conclusiones calculadas (puntos extra, opción 1). Cada función revisa los casos que podrían dividir entre cero.
+
+Submenú de análisis:
+
+```
+ANÁLISIS DEL EQUIPO (LA LIGA)
+==================================================
+1 - Roberto: ¿se meten más goles de local o de visitante?
+2 - Bruno: ¿cuántos tiros se necesitan por gol?
+3 - Evan: ¿qué temporada tuvo más goles?
+4 - Isa: ¿qué equipos ganan más en casa? (top N)
+5 - Nico: ¿más tiros significa más goles?
+6 - Guardar todas las conclusiones en un archivo .txt
+0 - Volver
+```
+
+Contenido del archivo generado:
+
+```
+CONCLUSIONES DEL ANÁLISIS DE LA LIGA (2022-2023 y 2023-2024)
+
+1. [Roberto] En 2022-2023 los locales anotaron 1.46 goles por partido y los visitantes 1.06: el local mete 37.6% más goles.
+2. [Bruno] En 2022-2023 hubo 9357 tiros y 955 goles: se necesitaron 9.8 tiros por cada gol.
+3. [Isa] En 2022-2023 los 3 equipos con más victorias en casa fueron: Barcelona (15), Real Madrid (13), Ath Madrid (13).
+4. [Nico] En 2022-2023 la correlación entre tiros y goles del local es 0.27 (relación débil).
+5. [Roberto] En 2023-2024 los locales anotaron 1.48 goles por partido y los visitantes 1.16: el local mete 27.9% más goles.
+6. [Bruno] En 2023-2024 hubo 9296 tiros y 1005 goles: se necesitaron 9.25 tiros por cada gol.
+7. [Isa] En 2023-2024 los 3 equipos con más victorias en casa fueron: Ath Madrid (16), Real Madrid (16), Girona (15).
+8. [Nico] En 2023-2024 la correlación entre tiros y goles del local es 0.19 (relación débil).
+9. [Evan] El promedio de goles por partido subió de 2.51 (2022-2023) a 2.64 (2023-2024).
+```
 
 ### 4.8 Temas del curso utilizados
 | Tema | Dónde |
@@ -141,6 +184,18 @@ Carga las dos temporadas y tiene una función por integrante que cruza dos colum
 | while y for | Menús (`while`), recorridos de filas (`for`) |
 | Listas, matrices, tuplas | Columnas, tabla completa y resumen por categoría, encabezados y rankings |
 | Lectura y escritura de archivos | `cargar_csv`, exportar reporte, `conclusiones.txt` |
+
+### 4.9 Pruebas realizadas
+| Entrada | Resultado esperado | Resultado obtenido |
+|---|---|---|
+| Letras en un menú (`abc`) | Volver a pedir un número | Correcto |
+| Número fuera de rango (9) | Volver a pedir un número | Correcto |
+| CSV inexistente (`noexiste.csv`) | Avisar sin cerrar el programa | Correcto |
+| Cargar `data/laliga_2023_2024.csv` desde Thonny o terminal | Cargar el archivo | Correcto |
+| Media de `goles_local` 2022-23 | 1.46 (comprobado con Excel) | 1.46 |
+| Top 5 victorias en casa 2023-24 | Atlético y Real Madrid con 16 | Correcto |
+| Misma gráfica dos veces | No sobrescribir la primera | Se guarda `_2` |
+| Opción 6 → 6 | Archivo `conclusiones.txt` con 9 datos | Correcto |
 
 ---
 
@@ -189,4 +244,5 @@ Carga las dos temporadas y tiene una función por integrante que cruza dos colum
 | Isa | [ ] | [ ] |
 | Nico | [ ] | [ ] |
 
-[Si usaron IA y el profe lo permite, mencionarlo aquí o en un apéndice.]
+### Apoyo de IA
+Como permitió la profesora, usamos IA (Claude y ChatGPT) como apoyo para entender temas que no habíamos visto en clase, en especial la lectura de archivos CSV y las gráficas con Matplotlib, y para revisar el código y la redacción. Cada integrante revisó, probó y puede explicar su parte del programa y de su análisis.
