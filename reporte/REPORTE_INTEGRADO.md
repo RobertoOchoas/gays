@@ -1,18 +1,21 @@
 
-## Portada
-- Tecnológico de Monterrey
-- Pensamiento algorítmico (TC1037), grupo 503
-- **Proyecto Integrador: Análisis de datos de La Liga española con Python**
-- Profesora: Tania del Carmen Rodríguez Flores
-- Equipo:
-  - Roberto Ochoa Silva, A01985980
-  - Bruno Preciado Aceves, A01644431
-  - Evan Jáuregui Borbón, A01789468
-  - Isabella Calderón Palencia, A01648807
-  - Nicolás Melo Sifuentes, A01985066
-- Fecha: 4 de diciembre de 2026
-
----
+<div style="text-align:center;padding-top:110px;page-break-after:always">
+<p style="font-size:15pt;color:#1f3b63;margin:0"><b>Tecnológico de Monterrey</b></p>
+<p style="font-size:12pt;margin:6px 0 90px">Campus Guadalajara</p>
+<p style="font-size:12pt;margin:0">Pensamiento algorítmico (TC1037) · Grupo 503</p>
+<h1 style="font-size:26pt;color:#1f3b63;margin:30px 0 10px;border:0">Proyecto Integrador</h1>
+<p style="font-size:16pt;margin:0 0 90px">Análisis de datos de La Liga española con Python<br><span style="font-size:12pt;color:#555">Temporadas 2022-2023 y 2023-2024</span></p>
+<p style="font-size:12pt"><b>Profesora:</b> Tania del Carmen Rodríguez Flores</p>
+<table style="margin:25px auto;font-size:11.5pt;border-collapse:collapse">
+<tr><th style="padding:5px 18px;background:#e7edf5;border:1px solid #bbb">Integrante</th><th style="padding:5px 18px;background:#e7edf5;border:1px solid #bbb">Matrícula</th></tr>
+<tr><td style="padding:4px 18px;border:1px solid #bbb">Roberto Ochoa Silva</td><td style="padding:4px 18px;border:1px solid #bbb">A01985980</td></tr>
+<tr><td style="padding:4px 18px;border:1px solid #bbb">Bruno Preciado Aceves</td><td style="padding:4px 18px;border:1px solid #bbb">A01644431</td></tr>
+<tr><td style="padding:4px 18px;border:1px solid #bbb">Evan Jáuregui Borbón</td><td style="padding:4px 18px;border:1px solid #bbb">A01789468</td></tr>
+<tr><td style="padding:4px 18px;border:1px solid #bbb">Isabella Calderón Palencia</td><td style="padding:4px 18px;border:1px solid #bbb">A01648807</td></tr>
+<tr><td style="padding:4px 18px;border:1px solid #bbb">Nicolás Melo Sifuentes</td><td style="padding:4px 18px;border:1px solid #bbb">A01985066</td></tr>
+</table>
+<p style="font-size:12pt;margin-top:60px">4 de diciembre de 2026</p>
+</div>
 
 ## 1. Introducción
 El fútbol genera una enorme cantidad de datos en cada partido: goles, tiros, resultados. Analizarlos permite responder preguntas que los aficionados se hacen siempre, por ejemplo si de verdad existe la ventaja de jugar en casa o si tirar más a portería garantiza más goles.
