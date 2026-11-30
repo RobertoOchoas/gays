@@ -289,9 +289,9 @@ La función `analisis_nico` de [src/analisis.py](https://github.com/RobertoOchoa
 
 **Bruno:** *[pendiente: la escribe Bruno]*
 
-**Evan:** *[pendiente: la escribe Evan]*
+**Evan:** En este proyecto aprendí a programar paso a paso cálculos como el promedio y la mediana, usando ciclos y sumas en lugar de solo pedir el resultado ya hecho. Lo que más se me complicó fue la mediana, porque hay que ordenar los datos antes y cambia según si la cantidad es par o impar. Se resuelve ordenando la lista por selección y tomando el valor central, o promediando los dos centrales si es par, y probando con listas pequeñas. En mi análisis me llamó la atención que el promedio de goles por partido pasó de 2.51 en 2022-2023 a 2.64 en 2023-2024. Parece poco, pero equivale a unos 50 goles más en la temporada. Me llevo la importancia de comprobar los resultados con otro método, como Excel o una calculadora, algo que me puede servir al analizar datos de laboratorio.
 
-**Isa:** *[pendiente: la escribe Isa]*
+**Isa:** En este proyecto aprendí a usar un diccionario para contar las victorias de cada equipo y a ordenar una lista con mi propio código, en lugar de dejar que Excel lo hiciera por mí. Lo que más se me complicó fue usar Git y GitHub porque al principio no entendía bien cómo subir mis cambios ni cómo bajar los de mis compañeros, pero lo resolví practicando los pasos varias veces y preguntándole al equipo cuando me trababa. En mi análisis me llamó la atención lo parejo que está el top 5: en 2023-2024 Atlético y Real Madrid empataron con 16 victorias en casa, y Girona y Barcelona quedaron justo atrás con 15, así que un solo partido podía cambiar el orden. Me llevo que trabajar con datos reales y con un equipo exige organizarse tanto como saber programar.
 
 **Nico:** En este análisis trabajé con la correlación de Pearson para comparar los tiros y los goles del equipo local. Lo que tuve que aclarar fue cómo interpretar un resultado positivo pero débil. Comparé los coeficientes de las dos temporadas y vi que la relación era débil en ambas, aunque disminuyó en la segunda. Al revisar el cálculo entendí por qué cada número de tiros debe emparejarse con los goles del mismo partido. También entendí que esta medida describe una tendencia general y que el número de tiros por sí solo explica poco de cuántos goles se anotan.
 
@@ -305,8 +305,8 @@ La función `analisis_nico` de [src/analisis.py](https://github.com/RobertoOchoa
 |---|---|
 | Roberto | Coordiné al equipo y organicé el repositorio en GitHub con la división del trabajo y las instrucciones de cada integrante. Me encargué del menú principal (`main.py`) y de las funciones de apoyo (`utils.py`), de integrar las partes de todos, de mi análisis de goles de local contra visitante y de preparar la entrega. Usé IA (Claude) como apoyo para organizar el proyecto y generar parte del código, que después revisé y probé. |
 | Bruno | [Bruno: confirma o corrige] Me encargué del módulo `datos.py` (lectura del CSV, detección de separador y tipos de columna, filtros y agrupación), de la descripción del dataset de La Liga y del marco teórico, y de mi análisis de tiros por gol. |
-| Evan | [Evan: confirma o corrige] Me encargué del módulo `estadisticas.py` (las 10 medidas estadísticas calculadas a mano, el ordenamiento por selección y la correlación) y de mi análisis de goles por temporada. |
-| Isa | [Isa: confirma o corrige] Me encargué del módulo `reportes.py` (reporte general, top N, filtros, reporte por categoría y exportar a archivo), de los objetivos del reporte y de mi análisis de victorias en casa. |
+| Evan | Me encargué del módulo `estadisticas.py` (las 10 medidas estadísticas calculadas a mano, el ordenamiento por selección y la correlación) y de mi análisis de goles por temporada. |
+| Isa | Me encargué del módulo `reportes.py` (reporte general, top N, filtros, reporte por categoría y exportar a archivo), de los objetivos del reporte y de mi análisis de victorias en casa. |
 | Nico | Revisé los requisitos de Canvas y trabajé el análisis de tiros y goles del local. Para mi sección, comparé las dos temporadas y revisé cómo se obtienen los valores de Pearson. También me toca reunir las secciones del equipo y dar formato al PDF final. |
 
 [Si usaron IA y el profe lo permite, mencionarlo aquí o en un apéndice.]
