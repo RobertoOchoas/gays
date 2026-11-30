@@ -1,6 +1,6 @@
 # Aportación de Bruno Preciado Aceves (A01644431)
 
-**Qué hice en el proyecto.** [Bruno: confirma o corrige] Me encargué del módulo `datos.py` (lectura del CSV, detección de separador y tipos de columna, filtros y agrupación), de la descripción del dataset de La Liga y del marco teórico, y de mi análisis de tiros por gol.
+**Qué hice en el proyecto.** Me encargué del módulo `datos.py` (lectura del CSV, detección de separador y tipos de columna, filtros y agrupación), de la descripción del dataset de La Liga y del marco teórico, y de mi análisis de tiros por gol.
 
 ## Análisis de Bruno: tiros necesarios por gol
 
@@ -30,4 +30,5 @@ Salida del programa (menú 6 → 2):
 **Cómo lo hace el programa:** La función `analisis_bruno` de `src/analisis.py` recorre todos los partidos de la matriz con un ciclo `for`. En cada fila suma los tiros del local y del visitante a un acumulador `tiros` y los goles totales a otro acumulador `goles`. Al final divide `tiros / goles` y arma la frase. Si se pide la gráfica, usa `plt.bar` para comparar tiros contra goles y la guarda en `salidas/graficas/`.
 
 ## Mi conclusión individual
-[ESCRÍBELA TÚ]
+
+En este proyecto aprendí cómo utilizar archivos CSV y analizar datos de una forma más ordenada. También aprendí a identificar los tipos de datos y a utilizar esa información para realizar cálculos y obtener resultados. Lo que más se me complicó fue la coordinación en equipo, porque algunas partes del programa no funcionaban correctamente cuando las juntábamos, así que tuvimos que revisar y cambiar varias cosas hasta lograr que funcionaran. En mi análisis me llamó la atención que en las dos temporadas hubo casi la misma cantidad de tiros, pero en 2023-2024 se anotaron 50 goles más. Esto significa que se necesitaron menos tiros para conseguir cada gol. Al final aprendí a usar mejor los archivos CSV, aunque creo que me falta seguir practicando.
