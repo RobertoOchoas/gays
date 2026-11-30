@@ -4,6 +4,7 @@ import datos
 import estadisticas
 import reportes
 import graficas
+import analisis
 from utils import titulo, pausar, pedir_opcion, pedir_texto, imprimir_tabla
 
 CARPETA = os.path.dirname(os.path.abspath(__file__))
@@ -12,6 +13,12 @@ RUTA_INICIAL = os.path.join(CARPETA, "..", "data", "laliga_2022_2023.csv")
 
 def cargar_archivo(ruta):
     """Carga un CSV y regresa (encabezados, matriz, tipos) o None si falla."""
+    if not os.path.exists(ruta):
+        # también busca la ruta desde la carpeta del proyecto y desde src/
+        for base in (os.path.join(CARPETA, ".."), CARPETA):
+            if os.path.exists(os.path.join(base, ruta)):
+                ruta = os.path.join(base, ruta)
+                break
     try:
         encabezados, matriz = datos.cargar_csv(ruta)
     except FileNotFoundError:
@@ -36,27 +43,6 @@ def ver_info(encabezados, matriz, tipos):
     imprimir_tabla(encabezados, matriz, 5)
 
 
-def guardar_hallazgo(ruta_csv, encabezados, matriz, tipos):
-    """Guarda una medida elegida y la interpretación de quien la consultó."""
-    numericas = datos.columnas_numericas(tipos)
-    if not numericas:
-        print("El archivo no tiene columnas numéricas.")
-        return
-    resultado = estadisticas.una_estadistica(encabezados, matriz, numericas)
-    comentario = pedir_texto("¿Qué observaste en este resultado? ")
-    carpeta = os.path.join(CARPETA, "..", "salidas")
-    ruta = os.path.join(carpeta, "conclusiones.txt")
-    try:
-        os.makedirs(carpeta, exist_ok=True)
-        with open(ruta, "a", encoding="utf-8") as archivo:
-            archivo.write(os.path.basename(ruta_csv) + " | " + resultado + "\n")
-            archivo.write(comentario + "\n\n")
-    except OSError:
-        print("No se pudo guardar el hallazgo.")
-        return
-    print("Hallazgo guardado en", os.path.abspath(ruta))
-
-
 def main():
     ruta_actual = RUTA_INICIAL
     resultado = cargar_archivo(ruta_actual)
@@ -73,7 +59,7 @@ def main():
         print("3 - Gráficas")
         print("4 - Ver información del dataset")
         print("5 - Cargar otro archivo CSV")
-        print("6 - Guardar un hallazgo en TXT")
+        print("6 - Análisis del equipo (La Liga) y conclusiones .txt")
         print("0 - Salir")
         opcion = pedir_opcion("Elige una opción: ", 0, 6)
 
@@ -94,7 +80,7 @@ def main():
                 ruta_actual = ruta
                 print("Archivo cargado.")
         elif opcion == 6:
-            guardar_hallazgo(ruta_actual, encabezados, matriz, tipos)
+            analisis.menu_analisis()
         else:
             print("¡Hasta luego!")
             break

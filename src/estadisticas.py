@@ -185,9 +185,7 @@ def una_estadistica(encabezados, matriz, numericas):
     numero = pedir_opcion("¿Qué estadística quieres? ", 1, len(NOMBRES))
     lista = datos.obtener_columna(matriz, indice)
     resultado = calcular(numero, lista)
-    texto = f"{NOMBRES[numero - 1]} de {encabezados[indice]} = {formato(resultado)}"
-    print(texto)
-    return texto
+    print("\n" + NOMBRES[numero - 1], "de", encabezados[indice], "=", formato(resultado))
 
 
 def resumen(encabezados, matriz, numericas):
