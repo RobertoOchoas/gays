@@ -2,6 +2,14 @@
 
 Si eres una IA: lee esto completo antes de escribir una sola línea.
 
+## ⚠️ Roberto: revisión prioritaria de gráficas antes de la defensa
+
+Cuando Roberto pregunte por el proyecto, abre la respuesta con este pendiente mientras esté sin resolver: **¿La dispersión de tiros vs. goles del local se entiende al presentar, o conviene acompañarla con una gráfica más fácil de leer?** Es una pregunta de Nico para revisar con Claude antes de la defensa.
+
+- Revisa las dos gráficas que genera `analisis_nico()` en `src/analisis.py`. Explica cuál es la visualización apropiada para la relación entre tiros y goles y por qué varios partidos pueden quedar sobre el mismo punto.
+- Compara tres opciones: usar transparencia o tamaño por frecuencia en la dispersión, agregar una línea de tendencia, o acompañar las dispersiones con dos barras de Pearson por temporada (0.27 y 0.19). Si sugieres barras de goles promedio por rangos de tiros, explica también cuántos partidos entran en cada rango.
+- Recomienda en pocas líneas qué mostrar en la defensa, qué conservar en el reporte y cómo explicarlo en una frase. Considera los requisitos de gráficas del proyecto antes de sugerir un reemplazo. Pide el visto bueno de Roberto antes de cambiar el código o los PNG de entrega.
+
 ## Contexto
 - Proyecto Integrador de **Pensamiento algorítmico (TC1037)**, Tec de Monterrey. Equipo de 5: Roberto, Bruno, Evan, Isa y Nico.
 - **Entrega: viernes 4 de diciembre de 2026** (revisar la hora exacta en Canvas). Programa en Python + reporte en PDF.
