@@ -204,13 +204,64 @@ def analisis_nico(temporada, graficar):
         fuerza = "débil"
     texto = f"[Nico] En {nombre} la correlación entre tiros y goles del local es {r:.2f} (relación {fuerza})."
     if graficar:
+        # DEMO: contar cuántos partidos tienen el mismo par (tiros, goles)
+        veces = {}
+        for i in range(len(tiros)):
+            par = (tiros[i], goles[i])
+            if par in veces:
+                veces[par] = veces[par] + 1
+            else:
+                veces[par] = 1
+        xs = []
+        ys = []
+        tamanos = []
+        for par in veces:
+            xs.append(par[0])
+            ys.append(par[1])
+            tamanos.append(veces[par] * 25)   # más partidos = punto más grande
+
+        # DEMO: línea de tendencia (mínimos cuadrados, hecha a mano)
+        n = len(tiros)
+        mx = promedio(tiros)
+        my = promedio(goles)
+        arriba = 0
+        abajo = 0
+        for i in range(n):
+            arriba = arriba + (tiros[i] - mx) * (goles[i] - my)
+            abajo = abajo + (tiros[i] - mx) ** 2
+        pendiente = arriba / abajo
+        inicio = my - pendiente * mx
+        x_min = minimo_lista(tiros)
+        x_max = maximo_lista(tiros)
+
         plt.figure(figsize=(7, 5))
-        plt.scatter(tiros, goles, alpha=0.5)
+        plt.scatter(xs, ys, s=tamanos, alpha=0.5, label="Partidos (tamaño = cuántos se repiten)")
+        plt.plot([x_min, x_max], [inicio + pendiente * x_min, inicio + pendiente * x_max],
+                 color="red", label="Tendencia: +" + str(round(pendiente, 3)) + " goles por tiro")
         plt.title("Tiros vs goles del local, " + nombre + " (r = " + str(round(r, 2)) + ")")
         plt.xlabel("Tiros del local")
         plt.ylabel("Goles del local")
+        plt.legend(loc="best", fontsize=8)
         guardar_grafica("nico_tiros_vs_goles_" + nombre)
     return texto
+
+
+def minimo_lista(lista):
+    """Número más chico de una lista."""
+    menor = lista[0]
+    for x in lista:
+        if x < menor:
+            menor = x
+    return menor
+
+
+def maximo_lista(lista):
+    """Número más grande de una lista."""
+    mayor = lista[0]
+    for x in lista:
+        if x > mayor:
+            mayor = x
+    return mayor
 
 
 def escribir_conclusiones(temporadas):
